@@ -1,0 +1,590 @@
+	<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8ece8"><title>Piyush & Sakshi — Wedding Invitation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+:root{--wine:#6e1f2f;--wine2:#421521;--gold:#bd9852;--gold2:#e6cd8c;--ivory:#fffaf1;--blush:#f8e9e5;--ink:#4b2630;--muted:#8b6c6e;--serif:'Playfair Display',Georgia,serif;--sans:'Montserrat',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:var(--sans);background:radial-gradient(ellipse at 12% 5%,#fff 0,transparent 38%),linear-gradient(145deg,#f9eeea,#f6e5df 60%,#fff8ef);overflow-x:hidden}
+button{font:inherit}.opening{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(ellipse at center,#fff8f0 0,#f7e4e0 68%,#efd8d3);transition:opacity 1s,visibility 1s;perspective:1200px}.opening.gone{opacity:0;visibility:hidden;pointer-events:none}
+.loader{position:absolute;top:calc(50% + 170px);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9d7b68}.book-wrap{width:min(76vw,310px);height:min(112vw,440px);max-height:62vh;position:relative;perspective:1500px;filter:drop-shadow(0 28px 24px #6e1f2f30);cursor:pointer}
+.book{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.65s cubic-bezier(.2,.75,.15,1)}.book.open{transform:rotateY(-145deg) translateZ(12px)}
+.book-back,.book-cover,.book-page{position:absolute;inset:0;border-radius:8px 15px 15px 8px}.book-back{background:#3d1420;transform:translateZ(-8px);box-shadow:inset 8px 0 12px #16080c}
+.book-page{background:linear-gradient(90deg,#e5d3b7,#fff9eb 12%,#fffaf0 85%,#d6c19d);transform:translateZ(-2px);border:1px solid #c5a66b}
+.book-cover{transform-origin:left center;transform:translateZ(4px);background:linear-gradient(120deg,#7d2b3d,#4b1727 65%,#32111e);border:2px solid var(--gold);box-shadow:inset 0 0 0 7px #6e1f2f,inset 0 0 0 9px #c6a45f, inset 0 0 36px #17070d;display:grid;place-items:center;color:var(--gold2);backface-visibility:hidden}
+.book-cover:after{content:"";position:absolute;inset:17px;border:1px solid #d6b76f;border-radius:3px}.cover-art{text-align:center;z-index:1}.ganesh{font-size:52px;line-height:1.2;color:#d9b86c;text-shadow:0 2px 10px #f2d88a70}.cover-small{font-size:9px;letter-spacing:.28em;margin-top:22px}.cover-names{font:clamp(23px,6vw,31px) var(--serif);line-height:1.45;margin:12px 0}.cover-rule{width:58px;height:1px;background:var(--gold);margin:12px auto}
+.tap-hint{position:absolute;bottom:-58px;left:0;right:0;text-align:center;color:var(--wine);font-size:11px;letter-spacing:.13em;text-transform:uppercase;animation:pulse 1.8s infinite}.rose{position:fixed;z-index:0;font-size:clamp(30px,7vw,58px);opacity:.36;filter:drop-shadow(0 8px 8px #74344824);pointer-events:none;animation:sway 6s ease-in-out infinite}.r1{top:2%;left:-12px}.r2{top:18%;right:-12px;animation-delay:-2s}.r3{bottom:8%;left:-15px;animation-delay:-3s}.r4{bottom:22%;right:-16px;animation-delay:-1s}
+.marigolds{position:fixed;top:-8px;left:0;right:0;height:70px;z-index:8;pointer-events:none;display:flex;justify-content:space-around;opacity:.7}.marigolds span{height:62px;width:2px;background:#c99d45;transform-origin:top;animation:swing 3.5s ease-in-out infinite}.marigolds span:after{content:"✿";position:absolute;bottom:-9px;left:-9px;color:#df9a28;font-size:18px;text-shadow:0 2px 3px #9b5424}.marigolds span:nth-child(2n){animation-delay:-1.2s;height:48px}
+main{position:relative;z-index:1;max-width:620px;margin:auto;padding:0 18px 65px}.page{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:78px 10px 55px;position:relative}.hero{min-height:100svh}.medallion{width:76px;height:76px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:35px;box-shadow:0 0 0 5px #c7a35c22,0 5px 18px #9b714126;margin-bottom:22px;background:#fff9ef}
+.eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:#a17d47}.name{font:clamp(39px,10vw,57px) var(--serif);color:var(--wine);line-height:1.08;margin:10px 0;text-shadow:0 7px 18px #6e1f2f12}.parent{font:12px/1.8 var(--sans);color:#8c6d68;max-width:290px}.amp{font:italic 27px var(--serif);color:var(--gold);margin:9px}.invite-copy{font:italic 16px/1.7 var(--serif);max-width:340px;margin:22px auto 8px;color:#6b4048}.scroll-cue{margin-top:28px;color:var(--gold);font-size:22px;animation:bob 1.5s infinite}
+.reveal{opacity:0;filter:blur(7px);transform:translateY(18px);transition:opacity .9s,filter .9s,transform .9s}.reveal.visible{opacity:1;filter:blur(0);transform:none}
+.section-kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#a17d47;margin-bottom:10px}.section-title{font:clamp(31px,8vw,42px) var(--serif);color:var(--wine);margin:0 0 20px}
+.scroll-shell{width:100%;max-width:430px;position:relative;padding:36px 12px 0;filter:drop-shadow(0 15px 17px #6e1f2f20)}
+.rod{height:17px;border-radius:12px;background:linear-gradient(180deg,#fff0bd 0%,#d5b66c 27%,#98702e 55%,#e7cb82 78%,#a47b3a 100%);box-shadow:0 4px 7px #62451f55;position:relative;z-index:3}
+.rod:before,.rod:after{content:"";position:absolute;top:-5px;width:15px;height:27px;border-radius:50%;background:linear-gradient(90deg,#8c632c,#f2d58e 48%,#9b7138);box-shadow:0 1px 2px #69471e}.rod:before{left:-5px}.rod:after{right:-5px}
+.scroll-paper{height:0;overflow:hidden;position:relative;margin:0 5px;background:repeating-linear-gradient(90deg,#f2e4c8 0,#fff9eb 13px,#fffdf4 50%,#f4e6cb 100%);border-left:2px solid #bd9852;border-right:2px solid #bd9852;box-shadow:inset 9px 0 14px #9c79401b,inset -9px 0 14px #9c79401b;transition:height 1.55s cubic-bezier(.18,.78,.18,1)}
+.scroll-paper:before{content:"";position:absolute;inset:12px 10px;border:1px solid #c9a55e;pointer-events:none;background:radial-gradient(circle at 0 0,#d7b66c30 0 15px,transparent 16px),radial-gradient(circle at 100% 0,#d7b66c30 0 15px,transparent 16px),radial-gradient(circle at 0 100%,#d7b66c30 0 15px,transparent 16px),radial-gradient(circle at 100% 100%,#d7b66c30 0 15px,transparent 16px)}
+.scroll-paper:after{content:"";position:absolute;bottom:-1px;left:-3px;right:-3px;height:15px;border-radius:50%;background:linear-gradient(180deg,#f7e7c1,#c9a45c 55%,#9b7138);box-shadow:0 3px 5px #79552b55}
+.scroll-paper.open{height:306px}
+.scroll-inner{position:relative;z-index:1;padding:28px 18px 30px;opacity:0;transform:translateY(-9px);transition:opacity .65s .55s,transform .8s .55s}
+.scroll-paper.open .scroll-inner{opacity:1;transform:translateY(0)}
+.scroll-inner .ganesh{font-size:39px;margin-bottom:5px;text-shadow:0 2px 6px #b58b4b55}
+.scroll-inner .eyebrow{font-size:9px;letter-spacing:.2em}
+.pull{position:absolute;right:calc(50% - 17px);top:22px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff0bd,#d0a95d 55%,#8f642b);border:2px solid #fff1c4;z-index:5;cursor:grab;box-shadow:0 4px 9px #68421c66;display:grid;place-items:center;color:#fff;font-size:14px;touch-action:none}
+.pull:after{content:"";position:absolute;top:29px;width:2px;height:42px;background:linear-gradient(#d5b66c,#986c32)}
+.pull:before{content:"";position:absolute;top:66px;width:11px;height:28px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,#a77934,#f3d58c,#a77934);box-shadow:0 3px 4px #68421c44}
+.finger{font-size:22px;position:absolute;right:calc(50% - 54px);top:59px;animation:point 1.2s infinite;z-index:6;pointer-events:none;filter:drop-shadow(0 2px 2px #6e1f2f30)}
+.scroll-date{font:clamp(25px,7vw,31px) var(--serif);font-weight:600;color:var(--wine);line-height:1.32;margin:10px 0}
+.scroll-time{font-size:11px;letter-spacing:.16em;color:#76545a;font-weight:600;border-top:1px solid #c9a55e;border-bottom:1px solid #c9a55e;padding:9px 0;display:inline-block}
+.scroll-inner .tiny{font-size:9px;margin-top:14px}.countdown{font-size:11px;color:#916f55;margin:18px 0 13px;letter-spacing:.06em}.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#fffaf0,#f3e4c7);color:var(--wine);padding:12px 19px;border-radius:30px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 5px 14px #6e1f2f12}.btn.dark{background:var(--wine);color:#fff1d0;border-color:#d5b66e}.btn:active{transform:scale(.98)}
+.carousel{width:100%;overflow:hidden;padding:12px 0 25px;touch-action:pan-y}.track{display:flex;gap:14px;transition:transform .55s cubic-bezier(.2,.8,.2,1);will-change:transform}.event-card{flex:0 0 82%;max-width:390px;background:linear-gradient(145deg,#fffdf7,#f6e9d8);border:1px solid #d8bd82;border-radius:18px;padding:20px 18px;box-shadow:0 14px 30px #63334120;transform:scale(.91) rotateY(8deg);opacity:.62;transition:.5s;text-align:left}.event-card.active{transform:scale(1) rotateY(0);opacity:1}
+
+/* animated scene base */
+.scene{height:160px;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #e0cba0}
+.scene .scene-emoji{font-size:58px;z-index:2;filter:drop-shadow(0 4px 6px #00000022);transition:transform .3s}
+.event-card:hover .scene .scene-emoji{transform:scale(1.08) rotate(-3deg)}
+
+/* Haldi scene: floating flowers + shimmering sun */
+.scene-haldi{background:radial-gradient(circle at 50% 30%,#fff5cf,#f5d77c 60%,#e9b83b)}
+.scene-haldi:before{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent 0 20deg,#ffffff55 20deg 22deg,transparent 22deg 40deg);animation:spin 12s linear infinite;opacity:.5}
+.haldi-petal{position:absolute;font-size:20px;animation:floatPetal 4s ease-in-out infinite;z-index:1;filter:drop-shadow(0 2px 2px #00000022)}
+.haldi-petal:nth-child(1){top:12%;left:10%;animation-delay:0s}
+.haldi-petal:nth-child(2){top:22%;right:14%;animation-delay:-1s}
+.haldi-petal:nth-child(3){bottom:18%;left:18%;animation-delay:-2s}
+.haldi-petal:nth-child(4){bottom:28%;right:20%;animation-delay:-3s}
+.haldi-petal:nth-child(5){top:48%;left:50%;animation-delay:-1.5s}
+
+/* Pheras scene: rotating fire + rising embers */
+.scene-pheras{background:radial-gradient(circle at 50% 80%,#ffb347,#d4551e 65%,#7a1e0e)}
+.scene-pheras:before{content:"";position:absolute;bottom:0;left:0;right:0;height:60%;background:linear-gradient(0deg,#ff6b1a55,transparent);animation:flicker 1.5s ease-in-out infinite alternate}
+.ember{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffd88a;box-shadow:0 0 6px #ffb347;animation:rise 3s linear infinite;opacity:0}
+.ember:nth-child(1){left:20%;animation-delay:0s}
+.ember:nth-child(2){left:40%;animation-delay:.6s}
+.ember:nth-child(3){left:60%;animation-delay:1.2s}
+.ember:nth-child(4){left:75%;animation-delay:1.8s}
+.ember:nth-child(5){left:30%;animation-delay:2.4s}
+.ember:nth-child(6){left:55%;animation-delay:3s}
+
+/* Reception scene: sparkling lights + shimmering disco */
+.scene-reception{background:radial-gradient(circle at 50% 40%,#e9d5f0,#b98ac7 60%,#6e3a7a)}
+.scene-reception:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,#fff8 0 2px,transparent 3px),radial-gradient(circle at 70% 25%,#fff8 0 2px,transparent 3px),radial-gradient(circle at 45% 60%,#fff8 0 2px,transparent 3px),radial-gradient(circle at 80% 70%,#fff8 0 2px,transparent 3px),radial-gradient(circle at 15% 75%,#fff8 0 2px,transparent 3px);background-size:100px 100px,120px 120px,90px 90px,110px 110px,80px 80px;animation:twinkleBg 3s infinite alternate}
+.sparkle{position:absolute;font-size:14px;color:#fff6d0;animation:sparklePop 2s ease-in-out infinite;z-index:1;filter:drop-shadow(0 0 4px #fff8c0)}
+.sparkle:nth-child(1){top:15%;left:18%;animation-delay:0s}
+.sparkle:nth-child(2){top:28%;right:20%;animation-delay:-.7s}
+.sparkle:nth-child(3){bottom:22%;left:26%;animation-delay:-1.4s}
+.sparkle:nth-child(4){bottom:30%;right:28%;animation-delay:-2s}
+.sparkle:nth-child(5){top:48%;left:48%;animation-delay:-.3s}
+
+/* Mehndi scene: henna swirls, leaves, and glow */
+.scene-mehndi{background:radial-gradient(circle at 50% 40%,#f7e6c4 0%,#d9b878 55%,#8b5e2c 100%)}
+.scene-mehndi:before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 25% 30%,#fff3d0 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,#fff3d0 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,#fff3d0 0 2px,transparent 3px);background-size:80px 80px,110px 110px,90px 90px;animation:twinkleBg 4s infinite alternate;opacity:.7}
+.mehndi-swirl{position:absolute;font-size:26px;opacity:.85;color:#4b2e14;animation:sway 5s ease-in-out infinite;z-index:1;filter:drop-shadow(0 2px 2px #00000022)}
+.mehndi-swirl:nth-child(1){top:10%;left:8%;animation-delay:0s;transform:rotate(-15deg)}
+.mehndi-swirl:nth-child(2){top:15%;right:10%;animation-delay:-1.5s;transform:rotate(12deg)}
+.mehndi-swirl:nth-child(3){bottom:18%;left:12%;animation-delay:-2.8s;transform:rotate(8deg)}
+.mehndi-swirl:nth-child(4){bottom:20%;right:15%;animation-delay:-.7s;transform:rotate(-18deg)}
+.mehndi-swirl:nth-child(5){top:45%;left:45%;animation-delay:-2s;transform:rotate(0deg);font-size:32px;opacity:.6}
+
+.event-tag{font-size:9px;letter-spacing:.2em;color:#a17d47;text-transform:uppercase;margin-top:16px}.event-name{font:27px var(--serif);color:var(--wine);margin:4px 0 10px}.event-line{font-size:11px;line-height:1.8;color:#72565a}.dress{font-size:10px;color:#947b68;margin-top:12px;display:flex;align-items:center;gap:8px}.swatch{width:15px;height:15px;border-radius:50%;background:linear-gradient(135deg,#e8b7ad,#f2d7c4);border:1px solid #c9a76c}.dots{display:flex;justify-content:center;gap:8px}.dots button{width:6px;height:6px;border:0;border-radius:50%;padding:0;background:#cbb49d}.dots button.on{width:20px;border-radius:8px;background:var(--wine)}
+.story-card{width:min(88vw,420px);background:#fffaf2;padding:10px 10px 20px;border:1px solid #d8bd82;box-shadow:0 15px 35px #63334120;border-radius:5px;transform:rotate(-1deg)}.story-card img{width:100%;height:370px;object-fit:cover;display:block;background:#ead9cd}.story-caption{font:italic 17px var(--serif);color:var(--wine);margin:15px 5px 0}.story-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:15px}.round{border:1px solid #c9a76c;background:#fff8eb;color:var(--wine);width:35px;height:35px;border-radius:50%;cursor:pointer}
+.reception{width:100%;border-radius:22px;padding:38px 22px;background:radial-gradient(circle at 0 0,#8e3a4d,#501a29 60%,#35111c);color:#f5dfac;border:1px solid #d2b36f;box-shadow:0 20px 38px #4b16252b;position:relative;overflow:hidden}.reception:before,.reception:after{content:"✿ ❀ ✿";position:absolute;color:#d6ad69;opacity:.45;font-size:27px;letter-spacing:7px}.reception:before{top:8px;left:-8px}.reception:after{bottom:8px;right:-8px}.reception h3{font:32px var(--serif);margin:8px}.reception p{font-size:11px;line-height:1.9;color:#f3dfc0}.spark{position:absolute;color:#f7dfa0;animation:twinkle 2s infinite}.s1{top:27%;right:12%}.s2{bottom:25%;left:12%;animation-delay:-1s}
+.map-card{width:100%;border-radius:20px;background:#f7f0df;border:1px solid #d7bd85;overflow:hidden;box-shadow:0 12px 25px #6e1f2f16}.map-art{height:190px;position:relative;overflow:hidden;background:linear-gradient(30deg,#e9e3c9,#f7f0dd);background-image:linear-gradient(30deg,transparent 48%,#d4d0b5 49%,#d4d0b5 51%,transparent 52%),linear-gradient(120deg,transparent 47%,#ded8c0 48%,#ded8c0 50%,transparent 51%);background-size:75px 75px,90px 90px}.road{position:absolute;width:140%;height:24px;top:82px;left:-20%;border:7px solid #fffaf0;border-left:0;border-right:0;transform:rotate(-17deg);border-radius:50%;box-shadow:0 0 0 1px #d5c8a5}.route{position:absolute;width:55%;height:3px;top:100px;left:20%;background:repeating-linear-gradient(90deg,#b47b3d 0 7px,transparent 7px 12px);transform:rotate(-17deg);animation:dash 2.5s linear infinite}.pin{position:absolute;top:53px;right:25%;font-size:31px;filter:drop-shadow(0 3px 2px #7d303044);animation:bob 1.6s infinite}.map-label{position:absolute;bottom:18px;left:16px;font-size:9px;letter-spacing:.1em;color:#806e4e;background:#fff9e9cc;padding:7px 10px;border-radius:20px}.map-info{padding:18px}.map-info h3{font:23px var(--serif);color:var(--wine);margin:0 0 6px}.map-info p{font-size:11px;line-height:1.8;color:#785e5d}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.closing{min-height:80svh}.closing-line{font:italic 18px/1.7 var(--serif);color:var(--wine);max-width:320px}.family{font:24px var(--serif);color:var(--wine);line-height:1.55;margin-top:18px}.music{position:fixed;z-index:20;bottom:calc(15px + env(safe-area-inset-bottom));right:15px;width:43px;height:43px;border-radius:50%;background:var(--wine);color:#f7dfac;border:1px solid var(--gold);box-shadow:0 5px 18px #41111f55;cursor:pointer;font-size:15px}.tiny{font-size:9px;letter-spacing:.08em;color:#987b68;margin-top:16px}.petal{position:fixed;top:-20px;z-index:10;pointer-events:none;color:#d98b9c;animation:fall 3.8s linear forwards}
+
+/* hero portrait images — SQUARE */
+.hero-portrait{width:120px;height:120px;border-radius:6px;object-fit:cover;border:3px solid var(--gold);box-shadow:0 8px 20px #6e1f2f30;background:#ead9cd;margin:0 auto 4px;display:block}
+@media(min-width:500px){.hero-portrait{width:140px;height:140px}}
+
+/* portrait / couple grid */
+.portrait-section{width:100%;max-width:520px;margin:10px auto 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.portrait-card{background:#fffaf2;border:1px solid #d8bd82;border-radius:12px;padding:4px;box-shadow:0 12px 25px #63334120;width:300px;text-align:center;height:400px}
+.portrait-card img{width:100%;height:100%;object-fit:cover;border-radius:8px;background:#ead9cd;display:block;}
+.portrait-label{font:italic 15px var(--serif);color:var(--wine);margin-top:8px}
+
+/* Bride automatic portrait slideshow */
+.bride-slideshow {
+    width: 300px;
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+    padding: 4px;
+    background: #fffaf2;
+    border: 1px solid #d8bd82;
+    border-radius: 12px;
+    box-shadow: 0 12px 25px #63334120;
+}
+
+.bride-slideshow-track {
+    display: flex;
+    height: 100%;
+    transition: transform .6s ease;
+}
+
+.bride-slideshow-track img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.bride-slide-dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.bride-slide-dots button {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #d4c0a8;
+}
+
+.bride-slide-dots button.on {
+    width: 20px;
+    border-radius: 8px;
+    background: var(--wine);
+}
+/* couple slideshow */
+.couple-slideshow{width:100%;max-width:500px;margin:10px auto;position:relative;border-radius:16px;overflow:hidden;box-shadow:0 15px 35px #63334120;border:2px solid #d8bd82;background:#ead9cd}
+.slideshow-track{display:flex;transition:transform .6s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.slideshow-track img{width:100%;flex:0 0 100%;height:320px;object-fit:cover;display:block;background:#ead9cd}
+.slide-dots{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.slide-dots button{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:#d4c0a8;cursor:pointer;transition:.3s}
+.slide-dots button.on{width:24px;border-radius:8px;background:var(--wine)}
+.slide-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(110,31,47,.55);color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;display:grid;place-items:center;z-index:3;backdrop-filter:blur(2px);transition:.2s}
+.slide-arrow:hover{background:rgba(110,31,47,.85)}
+.slide-arrow.prev{left:8px}.slide-arrow.next{right:8px}
+@media(min-width:500px){.slideshow-track img{height:380px}}
+
+.asset-tools{font-size:9px;color:#947b68;margin-top:16px;line-height:1.8}.asset-tools summary{cursor:pointer}.asset-tools input{display:block;max-width:100%;font-size:10px;margin:7px auto}
+
+/* keyframes for festive scenes */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floatPetal{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(12deg)}}
+@keyframes flicker{0%{opacity:.6;height:55%}100%{opacity:1;height:65%}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-100px);opacity:0}}
+@keyframes twinkleBg{0%{opacity:.4}100%{opacity:.9}}
+@keyframes sparklePop{0%,100%{transform:scale(.6);opacity:.3}50%{transform:scale(1.2);opacity:1}}
+
+@keyframes pulse{50%{opacity:.45}}@keyframes sway{50%{transform:rotate(12deg) translateY(-8px)}}@keyframes swing{50%{transform:rotate(9deg)}}@keyframes bob{50%{transform:translateY(8px)}}@keyframes point{50%{transform:translateY(9px)}}@keyframes shine{60%,100%{transform:translateX(120%)}}@keyframes twinkle{50%{opacity:.25;transform:scale(.7)}}@keyframes dash{to{background-position:38px 0}}@keyframes fall{to{transform:translate(35px,110vh) rotate(420deg);opacity:0}}
+@media(min-width:700px){main{padding-left:26px;padding-right:26px}.page{padding-top:90px}.event-card{flex-basis:70%}}
+</style></head>
+<body>
+<div class="rose r1">🌹</div><div class="rose r2">🌹</div><div class="rose r3">🌹</div><div class="rose r4">🌹</div>
+<div class="marigolds" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="opening" id="opening">
+ <div class="book-wrap" id="bookTap" role="button" tabindex="0" aria-label="Open wedding invitation">
+  <div class="book" id="book"><div class="book-back"></div><div class="book-page"></div>
+   <div class="book-cover"><div class="cover-art"><div class="ganesh">ॐ</div><div class="cover-small">THE WEDDING OF</div><div class="cover-names">Piyush<br>&amp;<br>Sakshi</div><div class="cover-rule"></div><div class="cover-small">30 · DECEMBER · 2026</div></div></div>
+  </div><div class="tap-hint" id="tapHint">Tap the book to open</div>
+ </div><div class="loader" id="loader">Preparing your invitation · <span id="loadPct">0%</span></div>
+</div>
+<button class="music" id="musicBtn" aria-label="Play or pause music" title="Play / pause music">♫</button>
+<audio id="bgMusic" loop preload="auto">
+    <source src="./song.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+</audio>
+<main>
+<section class="page hero" id="home">
+ <div class="medallion reveal">ॐ</div><div class="eyebrow reveal" style="margin-bottom:20px">Together with their families</div>
+ <div class="portrait-card">
+     <img src="Groom.jpg" alt="Piyush — the groom" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22170%22%3E%3Crect fill=%22%23f0e0d0%22 width=%22180%22 height=%22170%22/%3E%3Ctext x=%2290%22 y=%2290%22 font-family=%22Georgia%22 font-size=%2218%22 fill=%22%23997%22 text-anchor=%22middle%22%3EGroom%3C/text%3E%3C/svg%3E'">
+     
+   </div>
+ <div class="name reveal" id="groomName">Piyush Patil</div><div class="parent reveal">Son of Vinod Patil &amp; Sunita Patil</div>
+ <div class="amp reveal">&amp;</div>
+<!-- Bride photo slideshow -->
+<div class="bride-slideshow reveal" id="brideSlideshow">
+    <div class="bride-slideshow-track" id="brideSlideTrack">
+
+        <img src="Bride_1.jpg" alt="Sakshi Bride Photo 1">
+        <img src="Bride_2.jpg" alt="Sakshi Bride Photo 2">
+        <img src="Bride_3.jpg" alt="Sakshi Bride Photo 3">
+        <img src="Bride_4.jpg" alt="Sakshi Bride Photo 4">
+
+    </div>
+</div>
+
+<div class="bride-slide-dots" id="brideSlideDots">
+    <button class="on"></button>
+    <button></button>
+    <button></button>
+    <button></button>
+</div>
+
+ <div class="name reveal" id="brideName">Sakshi Mahajan</div><div class="parent reveal">Daughter of Pandurang Mahajan &amp; Sadhna Mahajan</div>
+ <p class="invite-copy reveal">Request the pleasure of your company as they begin their forever together.</p>
+ <div class="scroll-cue">⌄</div>
+</section>
+<section class="page" id="date">
+ <div class="section-kicker reveal">A day to remember</div><h2 class="section-title reveal">Save the Date</h2>
+ <div class="scroll-shell reveal" id="scrollShell"><div class="rod"></div><div class="pull" id="pull" role="button" tabindex="0" aria-label="Pull to reveal date">✦</div><div class="finger" id="finger">☟</div>
+  <div class="scroll-paper" id="scrollPaper"><div class="scroll-inner" style="margin-top:40px"><div class="ganesh">ॐ</div><div class="eyebrow">The wedding ceremony</div><div class="scroll-date">Wednesday<br>30 December 2026</div><div class="scroll-time">PHERAS · 11:20 AM</div><p class="tiny">New Nimbol, Jalgaon, Maharashtra 425508</p></div></div>
+ </div>
+ <div class="countdown" id="countdown">Counting down to forever…</div><button class="btn" id="calendarBtn">＋ Add to calendar</button>
+</section>
+<section class="page" id="festivities">
+ <div class="section-kicker reveal">The celebrations</div><h2 class="section-title reveal">Wedding Festivities</h2>
+ <div class="carousel reveal" id="eventCarousel"><div class="track" id="eventTrack">
+  <!-- Mehndi interactive animated scene (new) -->
+  <article class="event-card">
+    <div class="scene scene-mehndi">
+      <span class="mehndi-swirl">🌿</span><span class="mehndi-swirl">〰️</span><span class="mehndi-swirl">🍃</span><span class="mehndi-swirl">✿</span><span class="mehndi-swirl">🌱</span>
+      <span class="scene-emoji">🪷🌿✨</span>
+    </div>
+    <div class="event-tag">Monday · 28 December 2026</div><h3 class="event-name">Mehndi</h3><div class="event-line">04:00 PM<br>New Nimbol, Jalgaon</div><div class="dress"><span class="swatch" style="background:#7a9e5a"></span>Vibrant green · henna hues</div><p><a href="https://maps.app.goo.gl/nHVuMrt344vyEJ6B7" target="_blank" rel="noopener" style="color:#8b6338;font-size:10px">View venue map ↗</a></p>
+  </article>
+  <!-- Haldi interactive animated scene -->
+  <article class="event-card">
+    <div class="scene scene-haldi">
+      <span class="haldi-petal">🌼</span><span class="haldi-petal">🌺</span><span class="haldi-petal">💛</span><span class="haldi-petal">🌼</span><span class="haldi-petal">🌺</span>
+      <span class="scene-emoji">🌼💛🌼</span>
+    </div>
+    <div class="event-tag">Tuesday · 29 December 2026</div><h3 class="event-name">Haldi</h3><div class="event-line">10:00 AM<br>New Nimbol, Jalgaon</div><div class="dress"><span class="swatch" style="background:#efc94c"></span>Festive yellow · suggested palette</div><p><a href="https://maps.app.goo.gl/nHVuMrt344vyEJ6B7" target="_blank" rel="noopener" style="color:#8b6338;font-size:10px">View venue map ↗</a></p>
+  </article>
+  <!-- Pheras interactive animated scene -->
+  <article class="event-card">
+    <div class="scene scene-pheras">
+      <span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span>
+      <span class="scene-emoji">🔥🌺🪷</span>
+    </div>
+    <div class="event-tag">Wednesday · 30 December 2026</div><h3 class="event-name">Pheras</h3><div class="event-line">11:20 AM<br>New Nimbol, Jalgaon</div><div class="dress"><span class="swatch" style="background:#d9b879"></span>Traditional festive attire</div><p><a href="https://maps.app.goo.gl/nHVuMrt344vyEJ6B7" target="_blank" rel="noopener" style="color:#8b6338;font-size:10px">View venue map ↗</a></p>
+  </article>
+  <!-- Reception interactive animated scene -->
+  <article class="event-card">
+    <div class="scene scene-reception">
+      <span class="sparkle">✧</span><span class="sparkle">✦</span><span class="sparkle">✧</span><span class="sparkle">✦</span><span class="sparkle">✧</span>
+      <span class="scene-emoji">✨💐🥂</span>
+    </div>
+    <div class="event-tag">Thursday · 31 December 2026</div><h3 class="event-name">Reception</h3><div class="event-line">06:00 PM<br>Godavari Foundation's Godavari College Of Engineering</div><div class="dress"><span class="swatch" style="background:#c8a1a8"></span>Festive evening attire</div><p><a href="https://maps.app.goo.gl/E5mvh2rmRCMjWh1KA" target="_blank" rel="noopener" style="color:#8b6338;font-size:10px">View venue map ↗</a></p>
+  </article>
+  
+ </div></div><div class="dots" id="eventDots"><button class="on"></button><button></button><button></button><button></button></div>
+ <div class="tiny">Swipe to explore details to follow</div>
+</section>
+<section class="page" id="story">
+ <div class="section-kicker reveal">A little glimpse of us</div><h2 class="section-title reveal">Our Story</h2>
+
+
+ <div class="couple-slideshow reveal" id="coupleSlideshow">
+   <div class="slideshow-track" id="slideshowTrack">
+     <img src="couple_1.jpg" alt="Piyush & Sakshi — together" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22320%22%3E%3Crect fill=%22%23f0e0d0%22 width=%22500%22 height=%22320%22/%3E%3Ctext x=%22250%22 y=%22165%22 font-family=%22Georgia%22 font-size=%2222%22 fill=%22%23997%22 text-anchor=%22middle%22%3ECouple 1%3C/text%3E%3C/svg%3E'">
+     <img src="couple_2.jpg" alt="Piyush & Sakshi — memories" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22320%22%3E%3Crect fill=%22%23f0e0d0%22 width=%22500%22 height=%22320%22/%3E%3Ctext x=%22250%22 y=%22165%22 font-family=%22Georgia%22 font-size=%2222%22 fill=%22%23997%22 text-anchor=%22middle%22%3ECouple 2%3C/text%3E%3C/svg%3E'">
+     <img src="couple_3.jpg" alt="Piyush & Sakshi — journey" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22320%22%3E%3Crect fill=%22%23f0e0d0%22 width=%22500%22 height=%22320%22/%3E%3Ctext x=%22250%22 y=%22165%22 font-family=%22Georgia%22 font-size=%2222%22 fill=%22%23997%22 text-anchor=%22middle%22%3ECouple 3%3C/text%3E%3C/svg%3E'">
+     <img src="couple_4.jpg" alt="Piyush & Sakshi — forever" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22320%22%3E%3Crect fill=%22%23f0e0d0%22 width=%22500%22 height=%22320%22/%3E%3Ctext x=%22250%22 y=%22165%22 font-family=%22Georgia%22 font-size=%2222%22 fill=%22%23997%22 text-anchor=%22middle%22%3ECouple 4%3C/text%3E%3C/svg%3E'">
+	 <img src="couple_5.jpg" alt="Piyush & Sakshi — forever" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22320%22%3E%3Crect fill=%22%23f0e0d0%22 width=%22500%22 height=%22320%22/%3E%3Ctext x=%22250%22 y=%22165%22 font-family=%22Georgia%22 font-size=%2222%22 fill=%22%23997%22 text-anchor=%22middle%22%3ECouple 4%3C/text%3E%3C/svg%3E'">
+   </div>
+   <button class="slide-arrow prev" id="slidePrev" aria-label="Previous photo">‹</button>
+   <button class="slide-arrow next" id="slideNext" aria-label="Next photo">›</button>
+ </div>
+ <div class="slide-dots" id="slideDots">
+   <button class="on"></button><button></button><button></button><button></button>
+ </div>
+
+ 
+</section>
+<section class="page" id="reception">
+ <div class="section-kicker reveal">One more reason to celebrate</div><div class="reception reveal"><span class="spark s1">✧</span><span class="spark s2">✦</span><div class="eyebrow" style="color:#e7ca86">Save the evening</div><h3>Grand Reception</h3><p>Thursday · 31 December 2026<br>06:00 PM</p><p>Godavari Foundation's<br>Godavari College Of Engineering</p><a href="https://maps.app.goo.gl/E5mvh2rmRCMjWh1KA" target="_blank" rel="noopener" style="color:#f3d99c;font-size:10px">Find the celebration ↗</a></div>
+</section>
+<section class="page" id="location">
+ <div class="section-kicker reveal">We’ll meet you there</div><h2 class="section-title reveal">Location</h2>
+ <div class="map-card reveal"><div class="map-art"><div class="road"></div><div class="route"></div><div class="pin">📍</div><div class="map-label">NEW NIMBOL · JALGAON</div></div><div class="map-info"><h3>Wedding Venue</h3><p>New Nimbol, Jalgaon,<br>Maharashtra 425508, India</p><div class="actions"><a class="btn dark" href="https://maps.app.goo.gl/nHVuMrt344vyEJ6B7" target="_blank" rel="noopener" style="text-decoration:none">Get directions ↗</a><button class="btn" id="copyAddress">Copy address</button></div><p id="copyNote" class="tiny" aria-live="polite"></p></div></div>
+</section>
+<section class="page closing">
+ <div class="medallion reveal">ॐ</div><div class="section-kicker reveal">With blessings and joy</div><h2 class="section-title reveal">We can't wait to<br>celebrate with you</h2>
+ <div class="closing-line reveal">Your presence will make our day even more special.</div><div class="family reveal">With love,<br>the Patil &amp; Mahajan families</div><div class="tiny reveal">PIYUSH &amp; SAKSHI · 30.12.2026</div>
+</section>
+</main>
+<script>
+// --- BRIDE AUTO SLIDESHOW ---
+const brideTrack = document.getElementById('brideSlideTrack');
+const brideImages = brideTrack.querySelectorAll('img');
+const brideDots = document.getElementById('brideSlideDots')
+    .querySelectorAll('button');
+
+let brideIndex = 0;
+let brideTimer;
+
+function goToBrideSlide(index) {
+    brideIndex = (index + brideImages.length) % brideImages.length;
+
+    brideTrack.style.transform =
+        `translateX(-${brideIndex * 100}%)`;
+
+    brideDots.forEach((dot, i) => {
+        dot.classList.toggle('on', i === brideIndex);
+    });
+}
+
+function startBrideAutoSlide() {
+    clearInterval(brideTimer);
+    brideTimer = setInterval(() => {
+        goToBrideSlide(brideIndex + 1);
+    }, 3000);
+}
+
+// Click dots
+brideDots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+        goToBrideSlide(i);
+        startBrideAutoSlide();
+    });
+});
+
+// Swipe on mobile
+let brideStartX = 0;
+
+brideTrack.addEventListener('touchstart', e => {
+    brideStartX = e.touches[0].clientX;
+}, { passive: true });
+
+brideTrack.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].clientX - brideStartX;
+
+    if (Math.abs(diff) > 40) {
+        goToBrideSlide(
+            diff < 0 ? brideIndex + 1 : brideIndex - 1
+        );
+        startBrideAutoSlide();
+    }
+});
+
+startBrideAutoSlide();
+// Open book
+const opening = document.getElementById('opening');
+const bookTap = document.getElementById('bookTap');
+const book = document.getElementById('book');
+const tapHint = document.getElementById('tapHint');
+const loader = document.getElementById('loader');
+const loadPct = document.getElementById('loadPct');
+let opened = false;
+
+function openBook() {
+  if (opened) return; opened = true;
+  book.classList.add('open');
+  tapHint.style.opacity = '0';
+  setTimeout(() => {
+    opening.classList.add('gone');
+    revealOnScroll();
+  }, 1000);
+}
+bookTap.addEventListener('click', openBook);
+bookTap.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBook(); } });
+
+// Simulate loader
+let pct = 0;
+const loadInterval = setInterval(() => {
+  pct = Math.min(100, pct + Math.floor(Math.random() * 15) + 5);
+  loadPct.textContent = pct + '%';
+  if (pct >= 100) { clearInterval(loadInterval); loader.style.opacity = '0'; setTimeout(() => loader.remove(), 600); }
+}, 200);
+setTimeout(() => { if (loadPct) { clearInterval(loadInterval); loadPct.textContent = '100%'; loader.style.opacity = '0'; setTimeout(() => loader.remove(), 400); } }, 1800);
+
+// Reveal on scroll
+function revealOnScroll() {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 40) el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll', revealOnScroll);
+setTimeout(revealOnScroll, 300);
+
+// Scroll pull to reveal date
+const scrollPaper = document.getElementById('scrollPaper');
+const pull = document.getElementById('pull');
+const finger = document.getElementById('finger');
+let pulled = false;
+function pullScroll() {
+  if (pulled) return; pulled = true;
+  scrollPaper.classList.add('open');
+  if (finger) finger.style.display = 'none';
+}
+pull.addEventListener('click', pullScroll);
+pull.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pullScroll(); } });
+document.getElementById('scrollShell').addEventListener('click', (e) => { if (!pulled) pullScroll(); });
+
+// Countdown
+function updateCountdown() {
+  const target = new Date('2026-12-30T11:20:00+05:30').getTime();
+  const now = Date.now();
+  const diff = target - now;
+  const el = document.getElementById('countdown');
+  if (diff <= 0) { el.textContent = 'The wedding day has arrived! 🎉'; return; }
+  const days = Math.floor(diff / 86400000);
+  const hrs = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  el.textContent = `${days}d ${hrs}h ${mins}m until forever…`;
+}
+updateCountdown(); setInterval(updateCountdown, 30000);
+
+// Calendar button
+document.getElementById('calendarBtn').addEventListener('click', () => {
+  const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Wedding//EN\nBEGIN:VEVENT\nUID:${Date.now()}@wedding\nDTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z\nDTSTART:20261230T052000Z\nDTEND:20261230T083000Z\nSUMMARY:Piyush & Sakshi Wedding\nDESCRIPTION:Wedding ceremony of Piyush Patil and Sakshi Mahajan\nLOCATION:New Nimbol, Jalgaon, Maharashtra 425508\nEND:VEVENT\nEND:VCALENDAR`;
+  const blob = new Blob([ics], {type:'text/calendar'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'piyush-sakshi-wedding.ics'; a.click();
+  URL.revokeObjectURL(url);
+});
+
+// Copy address
+document.getElementById('copyAddress').addEventListener('click', () => {
+  navigator.clipboard.writeText('New Nimbol, Jalgaon, Maharashtra 425508, India').then(() => {
+    document.getElementById('copyNote').textContent = 'Address copied to clipboard!';
+    setTimeout(() => document.getElementById('copyNote').textContent = '', 2500);
+  }).catch(() => {
+    document.getElementById('copyNote').textContent = 'Unable to copy. Please select manually.';
+  });
+});
+
+// Carousel (events)
+const track = document.getElementById('eventTrack');
+const cards = track.querySelectorAll('.event-card');
+const dots = document.getElementById('eventDots').querySelectorAll('button');
+let current = 0;
+function goTo(index) {
+  index = Math.max(0, Math.min(cards.length - 1, index));
+  current = index;
+  const cardWidth = cards[0].offsetWidth + 14;
+  const containerWidth = track.parentElement.offsetWidth;
+  const offset = (containerWidth - cardWidth) / 2 - index * cardWidth;
+  track.style.transform = `translateX(${offset}px)`;
+  cards.forEach((c, i) => c.classList.toggle('active', i === index));
+  dots.forEach((d, i) => d.classList.toggle('on', i === index));
+}
+dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+let startX = 0;
+track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, {passive: true});
+track.addEventListener('touchend', (e) => {
+  const diff = e.changedTouches[0].clientX - startX;
+  if (Math.abs(diff) > 40) { diff > 0 ? goTo(current - 1) : goTo(current + 1); }
+});
+window.addEventListener('resize', () => goTo(current));
+setTimeout(() => goTo(0), 200);
+
+// --- COUPLE SLIDESHOW ---
+const slideshowTrack = document.getElementById('slideshowTrack');
+const slideImages = slideshowTrack.querySelectorAll('img');
+const slideDots = document.getElementById('slideDots').querySelectorAll('button');
+let slideIndex = 0;
+let slideTimer = null;
+
+function goToSlide(index) {
+  slideIndex = (index + slideImages.length) % slideImages.length;
+  slideshowTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
+  slideDots.forEach((d, i) => d.classList.toggle('on', i === slideIndex));
+}
+
+function nextSlide() { goToSlide(slideIndex + 1); }
+function prevSlide() { goToSlide(slideIndex - 1); }
+
+function startAutoSlide() {
+  if (slideTimer) clearInterval(slideTimer);
+  slideTimer = setInterval(nextSlide, 3500);
+}
+
+slideDots.forEach((d, i) => d.addEventListener('click', () => { goToSlide(i); startAutoSlide(); }));
+document.getElementById('slideNext').addEventListener('click', () => { nextSlide(); startAutoSlide(); });
+document.getElementById('slidePrev').addEventListener('click', () => { prevSlide(); startAutoSlide(); });
+
+// Pause on hover
+document.getElementById('coupleSlideshow').addEventListener('mouseenter', () => { if (slideTimer) clearInterval(slideTimer); });
+document.getElementById('coupleSlideshow').addEventListener('mouseleave', startAutoSlide);
+
+// Touch swipe for slideshow
+let slideStartX = 0;
+slideshowTrack.addEventListener('touchstart', (e) => { slideStartX = e.touches[0].clientX; }, {passive: true});
+slideshowTrack.addEventListener('touchend', (e) => {
+  const diff = e.changedTouches[0].clientX - slideStartX;
+  if (Math.abs(diff) > 40) { diff > 0 ? prevSlide() : nextSlide(); startAutoSlide(); }
+});
+
+startAutoSlide();
+
+// File uploads - preview
+function handleUpload(inputId, targetSelector) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  input.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = document.querySelector(targetSelector);
+        if (img) img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+}
+handleUpload('groomUpload', '.portrait-card:first-child img');
+handleUpload('couple3Upload', '#slideshowTrack img:nth-child(3)');
+handleUpload('couple4Upload', '#slideshowTrack img:nth-child(4)');
+document.getElementById('musicUpload').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    const audio = document.getElementById('bgMusic');
+    audio.src = URL.createObjectURL(file);
+    audio.play().catch(() => {});
+  }
+});
+
+// Music toggle
+// --- BACKGROUND MUSIC ---
+const audio = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+
+musicBtn.addEventListener('click', async () => {
+    try {
+        if (audio.paused) {
+            await audio.play();
+            musicBtn.textContent = '♫';
+            musicBtn.style.background = '#bd9852';
+        } else {
+            audio.pause();
+            musicBtn.textContent = '♫';
+            musicBtn.style.background = 'var(--wine)';
+        }
+    } catch (error) {
+        console.error('Music playback error:', error);
+        alert('Unable to play music. Please check song.mp3 file.');
+    }
+});
+
+audio.addEventListener('play', () => {
+    musicBtn.textContent = '♫';
+    musicBtn.style.background = '#bd9852';
+});
+
+audio.addEventListener('pause', () => {
+    musicBtn.style.background = 'var(--wine)';
+});
+
+audio.addEventListener('error', () => {
+    console.error('Audio loading failed:', audio.error);
+});
+
+
+// Petal effect on click
+document.body.addEventListener('click', (e) => {
+  if (e.target.closest('button, a, input, .book-wrap, .pull')) return;
+  for (let i = 0; i < 3; i++) {
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.textContent = ['🌸','🌺','🌼','✿','❀'][Math.floor(Math.random()*5)];
+    petal.style.left = (e.clientX - 10 + (Math.random() - 0.5) * 40) + 'px';
+    petal.style.top = (e.clientY - 20) + 'px';
+    petal.style.fontSize = (12 + Math.random() * 14) + 'px';
+    petal.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 4000);
+  }
+});
+</script>
+</body>
+</html>
