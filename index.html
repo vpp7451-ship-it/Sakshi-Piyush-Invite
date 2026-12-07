@@ -1,4 +1,4 @@
-	<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -75,16 +75,6 @@ main{position:relative;z-index:1;max-width:620px;margin:auto;padding:0 18px 65px
 .sparkle:nth-child(3){bottom:22%;left:26%;animation-delay:-1.4s}
 .sparkle:nth-child(4){bottom:30%;right:28%;animation-delay:-2s}
 .sparkle:nth-child(5){top:48%;left:48%;animation-delay:-.3s}
-
-/* Mehndi scene: henna swirls, leaves, and glow */
-.scene-mehndi{background:radial-gradient(circle at 50% 40%,#f7e6c4 0%,#d9b878 55%,#8b5e2c 100%)}
-.scene-mehndi:before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 25% 30%,#fff3d0 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,#fff3d0 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,#fff3d0 0 2px,transparent 3px);background-size:80px 80px,110px 110px,90px 90px;animation:twinkleBg 4s infinite alternate;opacity:.7}
-.mehndi-swirl{position:absolute;font-size:26px;opacity:.85;color:#4b2e14;animation:sway 5s ease-in-out infinite;z-index:1;filter:drop-shadow(0 2px 2px #00000022)}
-.mehndi-swirl:nth-child(1){top:10%;left:8%;animation-delay:0s;transform:rotate(-15deg)}
-.mehndi-swirl:nth-child(2){top:15%;right:10%;animation-delay:-1.5s;transform:rotate(12deg)}
-.mehndi-swirl:nth-child(3){bottom:18%;left:12%;animation-delay:-2.8s;transform:rotate(8deg)}
-.mehndi-swirl:nth-child(4){bottom:20%;right:15%;animation-delay:-.7s;transform:rotate(-18deg)}
-.mehndi-swirl:nth-child(5){top:45%;left:45%;animation-delay:-2s;transform:rotate(0deg);font-size:32px;opacity:.6}
 
 .event-tag{font-size:9px;letter-spacing:.2em;color:#a17d47;text-transform:uppercase;margin-top:16px}.event-name{font:27px var(--serif);color:var(--wine);margin:4px 0 10px}.event-line{font-size:11px;line-height:1.8;color:#72565a}.dress{font-size:10px;color:#947b68;margin-top:12px;display:flex;align-items:center;gap:8px}.swatch{width:15px;height:15px;border-radius:50%;background:linear-gradient(135deg,#e8b7ad,#f2d7c4);border:1px solid #c9a76c}.dots{display:flex;justify-content:center;gap:8px}.dots button{width:6px;height:6px;border:0;border-radius:50%;padding:0;background:#cbb49d}.dots button.on{width:20px;border-radius:8px;background:var(--wine)}
 .story-card{width:min(88vw,420px);background:#fffaf2;padding:10px 10px 20px;border:1px solid #d8bd82;box-shadow:0 15px 35px #63334120;border-radius:5px;transform:rotate(-1deg)}.story-card img{width:100%;height:370px;object-fit:cover;display:block;background:#ead9cd}.story-caption{font:italic 17px var(--serif);color:var(--wine);margin:15px 5px 0}.story-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:15px}.round{border:1px solid #c9a76c;background:#fff8eb;color:var(--wine);width:35px;height:35px;border-radius:50%;cursor:pointer}
@@ -366,6 +356,16 @@ let opened = false;
 
 function openBook() {
   if (opened) return; opened = true;
+  
+  // Play music on user tap (browser allows this since it's a user gesture)
+  const audio = document.getElementById('bgMusic');
+  audio.play().then(() => {
+    const musicBtn = document.getElementById('musicBtn');
+    musicBtn.style.background = '#bd9852';
+  }).catch((err) => {
+    console.warn('Autoplay blocked or song.mp3 missing:', err);
+  });
+  
   book.classList.add('open');
   tapHint.style.opacity = '0';
   setTimeout(() => {
